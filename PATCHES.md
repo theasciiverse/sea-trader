@@ -4,8 +4,9 @@ This is the Asciiverse packaging of
 [Sea Trader](https://github.com/zyishai/sea-trader) by Yishai Zehavi
 (zyishai), a trading voyage through the 19th-century South China Sea in
 TypeScript on Ink and XState, published on npm as `ctrader`. Upstream is
-the `upstream` remote; the `asciiverse` branch starts at upstream's tag
-`v3.2.0` (2026-10-12), so our tags are `v3.2.0-av.N`. Upstream's LICENSE
+the `upstream` remote; the `asciiverse` branch started at upstream's tag
+`v3.2.0` (2026-10-12) and is built from tag `v3.2.1` (2026-12-14, merged
+on 2026-12-22), so our tags are `v3.2.1-av.N`. Upstream's LICENSE
 (MIT) keeps the template's "[year] [fullname]" copyright line; the author
 is Yishai Zehavi, as `package.json` says.
 
@@ -36,6 +37,13 @@ connections.
   the lettering looks the same. ink-big-text stays in `package.json` and
   the lockfile for now, unused, so `npm ci` keeps working unchanged.
 
+- **Drawn when `CI` is set** (`src/terminal/not-ci.ts`, imported first in
+  `src/cli.tsx`). Ink draws only its last frame, at exit, when `CI` or a
+  `CI_*` variable is in the environment, so a terminal started from such an
+  environment (and our smoke test on GitHub's runners) got a blank screen;
+  on Windows and macOS nothing showed at all. When standard output is a
+  terminal, Sea Trader sets `CI=false` before Ink loads.
+
 ## Packaging
 
 - `asciiverse/build.sh`: the release build with `bun build --compile`,
@@ -55,7 +63,7 @@ connections.
   `master`) are left as they are; they never run on the `asciiverse`
   branch.
 - `asciiverse/smoke.py`: the smoke test (80x32, empty HOME, scratch
-  `XDG_STATE_HOME`, checks that nothing is written).
+  `XDG_STATE_HOME`, `CI=true`, checks that nothing is written).
 - `asciiverse/record-preview.sh`, `asciiverse/drive.py`: record the
   100x30 preview, a scripted first trade, in a tmux pane.
 - `asciiverse/README.md`: the package README, shipped in the archive.

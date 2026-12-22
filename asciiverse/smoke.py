@@ -14,7 +14,7 @@ pid, fd = pty.fork()
 if pid == 0:
     os.environ.clear()
     os.environ.update(TERM="xterm-256color", HOME=home, XDG_STATE_HOME=state,
-                      PATH="/usr/bin:/bin", LANG="C.UTF-8")
+                      PATH="/usr/bin:/bin", LANG="C.UTF-8", CI="true")
     os.execv(binary, [binary])
 fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 32, 80, 0, 0))
 

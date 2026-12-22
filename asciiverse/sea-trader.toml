@@ -16,7 +16,7 @@ new = true
 name = "Asciiverse"
 url = "https://asciiverse.sh"
 
-# packaged by Asciiverse from upstream's v3.2.0 (2026-10-12) as one
+# packaged by Asciiverse from upstream's v3.2.1 (2026-12-14) as one
 # executable made with bun build --compile; PATCHES.md in
 # theasciiverse/sea-trader
 [upstream]

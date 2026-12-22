@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import "./terminal/not-ci.js";
 import React from "react";
 import { render } from "ink";
 import { App } from "./terminal/App.js";
