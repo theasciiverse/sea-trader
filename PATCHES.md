@@ -57,7 +57,9 @@ connections.
   also empties Ink's `devtools.js`, which connects to React's developer
   tools when `DEV=true`, so they are not built in.
 - `.github/workflows/asciiverse-release.yml`: builds Linux x86-64 and
-  ARM64, macOS Apple silicon and Intel, and Windows x86-64, smoke-tests
+  ARM64, macOS Apple silicon and Intel, and Windows x86-64 and (since
+  v3.2.1-av.2, on windows-11-arm with Bun 1.3.14, the first Bun line with
+  Windows ARM64) ARM64, smoke-tests
   Linux and macOS Apple silicon, and attaches archives and SHA256SUMS to
   the release. Upstream's own workflows (CI, and npm publishing from
   `master`) are left as they are; they never run on the `asciiverse`
@@ -75,3 +77,7 @@ connections.
 - No session log: the game is React components and an XState machine, and
   a log would mean wiring a file writer through upstream's plugin hooks,
   which is game code, not packaging.
+- macOS archives in v3.2.1-av.2 are carried over unchanged from
+  v3.2.1-av.1 (Mac runners oversubscribed; no Mac-side change). The
+  workflow's macos-carry job downloads them; the Mac matrix entries are
+  kept, commented out.
