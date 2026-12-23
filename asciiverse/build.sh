@@ -31,9 +31,17 @@ fi
 
 printf 'export {};\n' > node_modules/ink/build/devtools.js
 
+# Bun 1.3 (only the Windows ARM64 build uses it) still emits React's
+# development JSX calls (jsxDEV) under the define below, and React's
+# production jsx-dev-runtime has no jsxDEV: the game stops at its first
+# screen with "q is not a function". --production makes it emit the
+# production calls. Bun 1.2 builds stay as they were.
+prod=
+case "$(bun --version)" in 1.[0-2].*) ;; *) prod=--production ;; esac
+
 rm -rf stage
 mkdir -p stage
-bun build src/cli.tsx --compile --minify \
+bun build src/cli.tsx --compile --minify $prod \
   --define 'process.env.NODE_ENV="production"' \
   ${target:+--target="$target"} \
   --outfile "stage/$out"

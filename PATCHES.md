@@ -77,7 +77,16 @@ connections.
 - No session log: the game is React components and an XState machine, and
   a log would mean wiring a file writer through upstream's plugin hooks,
   which is game code, not packaging.
-- macOS archives in v3.2.1-av.2 are carried over unchanged from
-  v3.2.1-av.1 (Mac runners oversubscribed; no Mac-side change). The
+- macOS archives in v3.2.1-av.2 and v3.2.1-av.3 are carried over
+  unchanged from v3.2.1-av.1 (Mac runners oversubscribed; no Mac-side
+  change). The
   workflow's macos-carry job downloads them; the Mac matrix entries are
   kept, commented out.
+- Windows ARM64 (v3.2.1-av.3): the v3.2.1-av.2 build stopped at its first
+  screen with `TypeError: q is not a function`. Bun 1.3.14 still emits
+  React's development JSX calls (`jsxDEV`) under the
+  `process.env.NODE_ENV="production"` define, and React 18's production
+  `jsx-dev-runtime` has no `jsxDEV`. `asciiverse/build.sh` now adds
+  `--production` when Bun is 1.3 or later, which makes it emit the
+  production calls; reproduced and checked with Bun 1.3.14 on Linux. The
+  Bun 1.2.20 builds (every other target) are made as before.
